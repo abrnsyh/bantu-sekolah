@@ -6,6 +6,7 @@ use App\Enums\ApplicationStatus;
 use App\Enums\ScoreCategory;
 use App\Enums\SurveyResult;
 use App\Enums\UserRole;
+use App\Filament\Resources\Applications\Schemas\ApplicationDetailSchema;
 use App\Models\Application;
 use App\Models\HomeSurvey;
 use App\Models\Student;
@@ -97,9 +98,6 @@ class SurveyQueue extends Page implements HasTable
                         'Belum disurvei' => 'warning',
                         default => 'gray',
                     }),
-                TextColumn::make('student.address')
-                    ->label('Alamat')
-                    ->wrap(),
             ])
             ->filters([
                 SelectFilter::make('status')
@@ -183,6 +181,15 @@ class SurveyQueue extends Page implements HasTable
                     }),
             ])
             ->recordActions([
+                Action::make('detail')
+                    ->label('Detail')
+                    ->icon(Heroicon::OutlinedEye)
+                    ->modalHeading(fn (Application $record): string => 'Detail: '.$record->student?->name)
+                    ->modalSubmitAction(false)
+                    ->modalCancelActionLabel('Tutup')
+                    ->stickyModalHeader()
+                    ->stickyModalFooter()
+                    ->schema(ApplicationDetailSchema::components()),
                 Action::make('survey')
                     ->label(fn (Application $record): string => $record->status === ApplicationStatus::Surveyed
                         ? 'Edit Survei'

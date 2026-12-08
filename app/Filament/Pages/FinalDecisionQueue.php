@@ -7,6 +7,7 @@ use App\Enums\Eligibility;
 use App\Enums\ScoreCategory;
 use App\Enums\SurveyResult;
 use App\Enums\UserRole;
+use App\Filament\Resources\Applications\Schemas\ApplicationDetailSchema;
 use App\Models\Application;
 use App\Models\FinalDecision;
 use App\Models\User;
@@ -48,7 +49,7 @@ class FinalDecisionQueue extends Page implements HasTable
             ->query(
                 Application::query()
                     ->where('status', ApplicationStatus::Surveyed)
-                    ->with(['student', 'scoreResult', 'homeSurvey']),
+                    ->with(['student', 'scoreResult', 'homeSurvey.surveyor']),
             )
             ->defaultSort('applications.id', 'desc')
             ->columns([
@@ -83,6 +84,15 @@ class FinalDecisionQueue extends Page implements HasTable
                     }),
             ])
             ->recordActions([
+                Action::make('detail')
+                    ->label('Detail')
+                    ->icon(Heroicon::OutlinedEye)
+                    ->modalHeading(fn (Application $record): string => 'Detail: '.$record->student?->name)
+                    ->modalSubmitAction(false)
+                    ->modalCancelActionLabel('Tutup')
+                    ->stickyModalHeader()
+                    ->stickyModalFooter()
+                    ->schema(ApplicationDetailSchema::components(includeSurveyResult: true)),
                 Action::make('decide')
                     ->label('Putuskan')
                     ->icon(Heroicon::OutlinedCheckBadge)
