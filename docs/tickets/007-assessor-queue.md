@@ -1,6 +1,6 @@
 # 007 — Assessor queue
 
-- Status: pending
+- Status: done
 - Depends on: 003, 005
 - PRD: §8.2, §9.3
 
@@ -50,12 +50,12 @@ Rules:
 
 ## Acceptance criteria
 
-- [ ] Queue shows only `scored` applications, highest score first, with pagination, filters, and search working on seeded data.
-- [ ] Detail view shows breakdown, flags, and documents.
-- [ ] Proceed sets `survey_pending`; reject sets `assessed`.
-- [ ] Notes are required.
-- [ ] Override is flagged exactly per the rule above.
-- [ ] Operators cannot open the queue.
+- [x] Queue shows only `scored` applications, highest score first, with pagination, filters, and search working on seeded data.
+- [x] Detail view shows breakdown, flags, and documents.
+- [x] Proceed sets `survey_pending`; reject sets `assessed`.
+- [x] Notes are required.
+- [x] Override is flagged exactly per the rule above.
+- [x] Operators cannot open the queue.
 
 ## Tests
 
