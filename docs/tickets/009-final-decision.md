@@ -1,6 +1,6 @@
 # 009 — Final decision
 
-- Status: pending
+- Status: done
 - Depends on: 008
 - PRD: §5, §9.5
 
@@ -26,11 +26,11 @@ The admin records the final eligibility decision after a survey.
 
 ## Acceptance criteria
 
-- [ ] Only admin can open the page.
-- [ ] The list shows exactly the `surveyed` applications.
-- [ ] Saving a decision stores it, records the admin, and sets status `decided`.
-- [ ] A second decision for the same application is impossible.
-- [ ] Notes and decision are required.
+- [x] Only admin can open the page.
+- [x] The list shows exactly the `surveyed` applications.
+- [x] Saving a decision stores it, records the admin, and sets status `decided`.
+- [x] A second decision for the same application is impossible.
+- [x] Notes and decision are required.
 
 ## Tests
 
