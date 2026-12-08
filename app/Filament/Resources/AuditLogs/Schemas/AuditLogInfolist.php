@@ -16,7 +16,8 @@ class AuditLogInfolist
                     ->label('Waktu')
                     ->dateTime(),
                 TextEntry::make('user.name')
-                    ->label('Pengguna'),
+                    ->label('Pengguna')
+                    ->placeholder('Portal siswa'),
                 TextEntry::make('application_id')
                     ->label('Aplikasi')
                     ->placeholder('—'),

@@ -52,7 +52,7 @@ class ApplicationForm
                             ->required(),
                         TextInput::make('academic_year')
                             ->label('Tahun Ajaran')
-                            ->default(fn (): string => self::currentAcademicYear())
+                            ->default(fn (): string => ApplicationValidation::currentAcademicYear())
                             ->rules(ApplicationValidation::applicationRules()['academic_year'])
                             ->maxLength(20)
                             ->required(),
@@ -125,14 +125,5 @@ class ApplicationForm
                             ->columnSpanFull(),
                     ]),
             ]);
-    }
-
-    private static function currentAcademicYear(): string
-    {
-        $year = (int) now()->format('Y');
-
-        return (int) now()->format('n') >= 7
-            ? $year.'/'.($year + 1)
-            : ($year - 1).'/'.$year;
     }
 }

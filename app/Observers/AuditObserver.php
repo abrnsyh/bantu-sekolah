@@ -40,17 +40,17 @@ class AuditObserver
      */
     private function record(Model $model, string $action, ?array $oldValues, ?array $newValues): void
     {
-        $userId = auth()->id();
+        $applicationId = $model instanceof Application
+            ? $model->getKey()
+            : $model->getAttribute('application_id');
 
-        if ($userId === null) {
+        if ($applicationId === null) {
             return;
         }
 
         DB::table('audit_logs')->insert([
-            'user_id' => $userId,
-            'application_id' => $model instanceof Application
-                ? $model->getKey()
-                : $model->getAttribute('application_id'),
+            'user_id' => auth()->id(),
+            'application_id' => $applicationId,
             'action' => $action,
             'old_values' => $oldValues === null ? null : json_encode($oldValues),
             'new_values' => $newValues === null ? null : json_encode($newValues),

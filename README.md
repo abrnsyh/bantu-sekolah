@@ -1,6 +1,6 @@
 # Bantu Sekolah
 
-A Laravel + Filament demo for reviewing school-aid applications. Operators enter student and family data, an automatic rule-based score ranks applications, assessors review and survey homes, and admins record the final eligibility decision. Every change is written to an audit log.
+A Laravel + Filament demo for reviewing school-aid applications. Students submit applications and documents through a public portal, operators also enter student and family data, an automatic rule-based score ranks applications, assessors review and survey homes, and admins record the final eligibility decision. Every change is written to an audit log.
 
 ## 1. Problem Understanding
 
@@ -20,7 +20,7 @@ The product name is **Bantu Sekolah**. The demo account domain stays `@sibantu.t
 
 | Case-study step | Feature in this build | Main entry point |
 | --- | --- | --- |
-| 1–2. Students submit data | Application form with student selection, inline student creation, family data, and document uploads | `Applications` Filament resource |
+| 1–2. Students submit data | Public `/daftar` portal for guest submissions with document uploads, plus an operator application form with student selection, inline student creation, family data, and document uploads | `/daftar`, `Applications` Filament resource |
 | 3. Operator types data into Excel | CSV import with per-row validation, failure reasons, and draft warnings | Applications table → **Import** |
 | 4. Assessor scores manually | Automatic score, breakdown, flags, and a score-ordered queue with approve/reject actions | `Antrean Asesor` page |
 | 5. Home survey | Survey queue, CSV export, checklist result form | `Survei Rumah` page |
@@ -41,7 +41,7 @@ Workflow statuses:
 - **Roles are a string column plus policies.** The role set is fixed at `operator`, `asesor`, and `admin`. A roles/permissions package would be a large dependency for three fixed roles.
 - **Backed enums keep the Indonesian storage values.** Case names follow PHP conventions, but values stay `yatim_piatu`, `tidak_bekerja`, `1300_plus`, and so on because they mirror the real forms.
 - **Domain tables only have the timestamp columns listed in the PRD.** `audit_logs` has `created_at` only. Application workflows use the explicit business timestamps (`submitted_at`, `scored_at`, `surveyed_at`, `decided_at`).
-- **No public routes.** Guests only see the Filament login page. Registration is disabled.
+- **The only public route is the student portal.** Guests see the Filament login page for panel routes and the open `/daftar` form for submissions. Registration is disabled.
 
 ### Scoring
 
@@ -63,6 +63,14 @@ Workflow statuses:
 - **Seeder data uses bulk inserts and bypasses Eloquent events.** It is fast and does not pollute the audit log with demo data. Demo emails keep the PRD's `@sibantu.test` domain verbatim.
 - **Documents are simulated.** A tiny placeholder PDF is written to the public disk; uploaded files are stored under `documents/`. No content or SKTM authenticity is verified.
 
+### Student portal
+
+- **The portal is public and unauthenticated.** PRD §9.1 asks for a guest submission form outside the Filament panel with no student accounts. Students have no login, so `applications.created_by` and `audit_logs.user_id` are nullable and both null values mean a student action.
+- **Portal submissions require complete data.** Every student and family field is required, so a portal row arrives `scored`. Drafts remain an operator and import outcome.
+- **Portal validation reuses the importer's rules and student matching.** `ApplicationValidation` owns the field rules and the current academic-year helper. An existing student is reused by NIK/NISN; both identifiers must point at the same student, and a student can submit one application per academic year.
+- **The portal form is deliberately plain.** Blade views with server-side validation, CSRF, a honeypot field, and a 5-per-minute throttle on the POST route. No Vite or JavaScript dependency.
+- **Portal uploads have no expiry field.** Documents are optional, and expired-SKTM flags come from operator corrections and seed data. The confirmation page shows the application number and status only; there is no lookup or tracking page.
+
 ### Workflow and presentation
 
 - **Workflow lists are Filament pages over `applications`, not one resource per stage.** This keeps the code small; the PRD's expected structure is a guide, not a mandate.
@@ -71,7 +79,7 @@ Workflow statuses:
 - **Survey checklist keys are fixed Indonesian identifiers.** They are stored as JSON booleans: `rumah_sesuai_data`, `barang_rumah_tangga`, `kendaraan`, `kondisi_ekonomi_sesuai_sktm`, `hasil_wawancara`.
 - **Survey CSV export is a streamed response with no extra package.** It uses the same filtered query as the visible table.
 - **Final decisions are one-way in this build.** Reversal is listed as a future limitation.
-- **Audit logs store only changed attributes.** Creates store new values, deletes store old values, and updates store only the changed keys. Writes without an authenticated user are skipped.
+- **Audit logs store only changed attributes.** Creates store new values, deletes store old values, and updates store only the changed keys. Writes without an authenticated user are recorded with a null user, which the panel shows as `Portal siswa`.
 - **Tests are grouped by concern.** The suite keeps a small number of feature tests rather than one file per ticket.
 - **The optional dashboard is skipped.** It is not part of the required acceptance criteria.
 
@@ -91,7 +99,7 @@ php artisan storage:link
 php artisan serve
 ```
 
-Open `http://127.0.0.1:8000/admin`.
+Open `http://127.0.0.1:8000/admin`. The student portal is at `http://127.0.0.1:8000/daftar`.
 
 With Laravel Herd, open `http://bantu-sekolah.test/admin` instead of running `php artisan serve`. Set `APP_URL` to your Herd URL if needed, then run `php artisan config:clear`.
 
@@ -115,11 +123,12 @@ The seed creates 1,100 students and applications, later-stage demo rows, sample 
 
 ## 5. Demo Click Path
 
-1. **Import as operator.** Sign in as `operator@sibantu.test`, open `Applications`, click **Import**, and upload `database/samples/import_demo.csv`. The notification reports **47 succeeded, 3 failed, 0 drafts**. Rows 49, 50, and 51 show the duplicate NIK, 15-digit NIK, and invalid parent status reasons. Import `database/samples/template_import.csv` to prove the clean template path.
-2. **Review as assessor.** Sign in as `asesor@sibantu.test`, open `Antrean Asesor`, and search or filter. Open **Detail** to see student data, the score breakdown, flags, and document links. Use **Lanjut Survei** or **Tolak** with notes. To demonstrate override, proceed on a `tidak` application or reject a `direkomendasikan` application.
-3. **Survey the home.** Open `Survei Rumah`, keep the default **Menunggu survei** filter, and click **Isi Survei**. Tick the checklist, choose the result, add notes, and save. The application leaves the pending queue and becomes `surveyed`. Switch the status filter to **Survei selesai** to edit that survey before a final decision.
-4. **Decide as admin.** Sign in as `admin@sibantu.test`, open `Keputusan Akhir`, and click **Putuskan**. Choose `layak` or `tidak_layak`, add notes, and save. The application becomes `decided` and leaves the queue.
-5. **Inspect the audit log.** Open `Audit Log`, filter by the application and action, then open **View**. Old and new values appear as readable key/value lists. An assessor override produces an application status update plus an assessment creation entry.
+1. **Submit as a student.** Without signing in, open `/daftar` and submit complete student and family data with optional documents. The confirmation shows the application number and `scored` status. In `Applications`, that row shows **Sumber** `Portal siswa` and `created_by = null`.
+2. **Import as operator.** Sign in as `operator@sibantu.test`, open `Applications`, click **Import**, and upload `database/samples/import_demo.csv`. The notification reports **47 succeeded, 3 failed, 0 drafts**. Rows 49, 50, and 51 show the duplicate NIK, 15-digit NIK, and invalid parent status reasons. Import `database/samples/template_import.csv` to prove the clean template path.
+3. **Review as assessor.** Sign in as `asesor@sibantu.test`, open `Antrean Asesor`, and search or filter. Open **Detail** to see student data, the score breakdown, flags, and document links. Use **Lanjut Survei** or **Tolak** with notes. To demonstrate override, proceed on a `tidak` application or reject a `direkomendasikan` application.
+4. **Survey the home.** Open `Survei Rumah`, keep the default **Menunggu survei** filter, and click **Isi Survei**. Tick the checklist, choose the result, add notes, and save. The application leaves the pending queue and becomes `surveyed`. Switch the status filter to **Survei selesai** to edit that survey before a final decision.
+5. **Decide as admin.** Sign in as `admin@sibantu.test`, open `Keputusan Akhir`, and click **Putuskan**. Choose `layak` or `tidak_layak`, add notes, and save. The application becomes `decided` and leaves the queue.
+6. **Inspect the audit log.** Open `Audit Log`, filter by the application and action, then open **View**. Old and new values appear as readable key/value lists. A portal submission and an assessor override both produce entries; a portal row shows `Portal siswa` as the user.
 
 Admin can open every workflow page. The operator can work with applications and imports but cannot open the assessor, survey, final-decision, or audit pages.
 
@@ -128,6 +137,7 @@ Admin can open every workflow page. The operator can work with applications and 
 - Score weights and cutoffs are assumptions. They have not been validated against real aid outcomes.
 - SKTM and other documents are simulated. There is no OCR, document authenticity check, or SKTM verification.
 - There is no DTKS or government data integration.
+- There are no student accounts, submission tracking by code, or student notifications. The confirmation page shows the application number once, with no lookup page.
 - There are no email/SMS/push notifications and no deployment setup in this build.
 - Final decisions are one-way. Reopening or reversing a decision is not implemented.
 - Weight tuning from the UI, richer reports, and a lightweight ML model trained on real outcomes are possible later.

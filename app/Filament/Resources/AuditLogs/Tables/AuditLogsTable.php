@@ -21,7 +21,8 @@ class AuditLogsTable
                     ->dateTime()
                     ->sortable(),
                 TextColumn::make('user.name')
-                    ->label('Pengguna'),
+                    ->label('Pengguna')
+                    ->placeholder('Portal siswa'),
                 TextColumn::make('application_id')
                     ->label('Aplikasi')
                     ->placeholder('—'),

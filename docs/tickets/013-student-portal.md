@@ -1,6 +1,6 @@
 # 013 — Student submission portal
 
-- Status: pending
+- Status: done
 - Depends on: 005
 - PRD: §3, §5, §8.1, §9.1, §11.6, §13, §14
 
@@ -50,14 +50,14 @@ A guest submits an application and documents at `/daftar` without an account. Th
 
 ## Acceptance criteria
 
-- [ ] A guest opens `/daftar` without login, submits complete data with documents, and sees a confirmation with the application number and `scored` status.
-- [ ] The application appears in the operator table with `created_by = null` and the automatic score.
-- [ ] Invalid NIK/NISN, invalid enums, or `school_children > family_members` return field errors and create nothing.
-- [ ] Duplicate NIK/NISN or a second application for the same academic year is rejected without a row.
-- [ ] Uploads accept only pdf/jpg/jpeg/png up to 2 MB; a disallowed file returns a validation error.
-- [ ] The POST route is limited to 5 requests per minute per IP.
-- [ ] A submission made without a logged-in user writes an audit row with `user_id = null`.
-- [ ] `php artisan migrate` upgrades an existing v1 database.
+- [x] A guest opens `/daftar` without login, submits complete data with documents, and sees a confirmation with the application number and `scored` status.
+- [x] The application appears in the operator table with `created_by = null` and the automatic score.
+- [x] Invalid NIK/NISN, invalid enums, or `school_children > family_members` return field errors and create nothing.
+- [x] Duplicate NIK/NISN or a second application for the same academic year is rejected without a row.
+- [x] Uploads accept only pdf/jpg/jpeg/png up to 2 MB; a disallowed file returns a validation error.
+- [x] The POST route is limited to 5 requests per minute per IP.
+- [x] A submission made without a logged-in user writes an audit row with `user_id = null`.
+- [x] `php artisan migrate` upgrades an existing v1 database.
 
 ## Tests
 

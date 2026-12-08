@@ -81,6 +81,32 @@ final class ApplicationValidation
     }
 
     /**
+     * @return array<string, list<mixed>>
+     */
+    public static function portalRules(): array
+    {
+        $rules = self::studentFormatRules();
+
+        foreach (self::applicationFieldRules() as $field => $fieldRules) {
+            $rules[$field] = array_map(
+                fn (mixed $rule): mixed => $rule === 'nullable' ? 'required' : $rule,
+                $fieldRules,
+            );
+        }
+
+        return $rules;
+    }
+
+    public static function currentAcademicYear(): string
+    {
+        $year = (int) now()->format('Y');
+
+        return (int) now()->format('n') >= 7
+            ? $year.'/'.($year + 1)
+            : ($year - 1).'/'.$year;
+    }
+
+    /**
      * @param  array<string, mixed>  $data
      */
     public static function schoolChildrenExceedsFamilyMembers(array $data): bool

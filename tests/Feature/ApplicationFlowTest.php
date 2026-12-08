@@ -190,9 +190,12 @@ test('an assessor override is written to the audit log', function () {
         ->get();
 
     $applicationLog = $logs->firstWhere('action', 'updated');
-    $assessmentLog = $logs->firstWhere('action', 'created');
+    $applicationCreatedLog = $logs->where('action', 'created')->first();
+    $assessmentLog = $logs->where('action', 'created')->last();
 
-    expect($logs)->toHaveCount(2)
+    expect($logs)->toHaveCount(3)
+        ->and($applicationCreatedLog)->not->toBeNull()
+        ->and($applicationCreatedLog->user_id)->toBeNull()
         ->and($applicationLog)->not->toBeNull()
         ->and($applicationLog->user_id)->toBe($assessor->id)
         ->and($applicationLog->old_values)->toMatchArray(['status' => ApplicationStatus::Scored->value])

@@ -37,6 +37,9 @@ class ApplicationsTable
                 TextColumn::make('academic_year')
                     ->label('Tahun Ajaran')
                     ->searchable(),
+                TextColumn::make('creator.name')
+                    ->label('Sumber')
+                    ->placeholder('Portal siswa'),
                 TextColumn::make('status')
                     ->label('Status')
                     ->badge(),
