@@ -1,6 +1,6 @@
 # 005 — Applications resource
 
-- Status: pending
+- Status: done
 - Depends on: 002, 003
 - PRD: §5, §8.1, §9.1, §12
 
@@ -48,13 +48,13 @@ Add `App\Observers\ApplicationObserver`:
 
 ## Acceptance criteria
 
-- [ ] An operator can create an application with a new or existing student and upload documents.
-- [ ] A complete application becomes `scored` with a score row whose breakdown matches the service.
-- [ ] An incomplete application stays `draft` with no score row.
-- [ ] Editing family data of a `scored` application updates its score and flags.
-- [ ] Editing an `assessed` or later application does not change its status or score.
-- [ ] NIK/NISN length and uniqueness errors are visible on the form.
-- [ ] Uploaded files are stored on the `public` disk and linked from the application page.
+- [x] An operator can create an application with a new or existing student and upload documents.
+- [x] A complete application becomes `scored` with a score row whose breakdown matches the service.
+- [x] An incomplete application stays `draft` with no score row.
+- [x] Editing family data of a `scored` application updates its score and flags.
+- [x] Editing an `assessed` or later application does not change its status or score.
+- [x] NIK/NISN length and uniqueness errors are visible on the form.
+- [x] Uploaded files are stored on the `public` disk and linked from the application page.
 
 ## Tests
 
