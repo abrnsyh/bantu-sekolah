@@ -14,7 +14,7 @@ Implementation plan derived from [`../PRD.md`](../PRD.md). Work top to bottom. A
 | 008 | [Home survey](008-home-survey.md)                     | 007               | §5, §9.4                                  | done        |
 | 009 | [Final decision](009-final-decision.md)               | 008               | §5, §9.5                                  | done        |
 | 010 | [Audit log](010-audit-log.md)                         | 002               | §9.6                                      | done        |
-| 011 | [Test suite](011-test-suite.md)                       | 005–010           | §11, §14                                  | pending     |
+| 011 | [Test suite](011-test-suite.md)                       | 005–010           | §11, §14                                  | done        |
 | 012 | [README and verification](012-readme-and-verification.md) | 001–011       | §13, §14                                  | pending     |
 
 ## Conventions

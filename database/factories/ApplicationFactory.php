@@ -25,14 +25,16 @@ class ApplicationFactory extends Factory
      */
     public function definition(): array
     {
+        $familyMembers = fake()->numberBetween(2, 8);
+
         return [
             'student_id' => Student::factory(),
             'created_by' => User::factory()->operator(),
             'academic_year' => fake()->randomElement(['2023/2024', '2024/2025', '2025/2026', '2026/2027']),
             'status' => ApplicationStatus::Draft,
             'total_income' => fake()->numberBetween(500_000, 5_000_000),
-            'family_members' => fake()->numberBetween(2, 8),
-            'school_children' => fake()->numberBetween(1, 4),
+            'family_members' => $familyMembers,
+            'school_children' => fake()->numberBetween(1, min(4, $familyMembers)),
             'parent_status' => fake()->randomElement(ParentStatus::cases()),
             'father_job' => fake()->randomElement(FatherJob::cases()),
             'house_status' => fake()->randomElement(HouseStatus::cases()),

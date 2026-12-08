@@ -1,6 +1,6 @@
 # 011 — Test suite
 
-- Status: pending
+- Status: done
 - Depends on: 005, 006, 007, 008, 009, 010
 - PRD: §11, §14
 
@@ -54,10 +54,10 @@ Create `tests/Feature/AuthorizationTest.php`:
 
 ## Acceptance criteria
 
-- [ ] `php artisan test` passes from a clean database.
-- [ ] Every §11 item has a covering test, each failing for the right reason if the behavior regresses.
-- [ ] Tests create their own data; no dependency on demo seeds or execution order.
-- [ ] No test asserts on random demo data.
+- [x] `php artisan test` passes from a clean database.
+- [x] Every §11 item has a covering test, each failing for the right reason if the behavior regresses.
+- [x] Tests create their own data; no dependency on demo seeds or execution order.
+- [x] No test asserts on random demo data.
 
 ## Decisions
 
