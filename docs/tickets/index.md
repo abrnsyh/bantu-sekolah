@@ -1,0 +1,35 @@
+# Tickets — Bantu Sekolah
+
+Implementation plan derived from [`../PRD.md`](../PRD.md). Work top to bottom. A ticket is done when its acceptance criteria hold and the listed tests pass.
+
+| #   | Ticket                                               | Depends on        | PRD                                       | Status      |
+| --- | ---------------------------------------------------- | ----------------- | ----------------------------------------- | ----------- |
+| 001 | [Project foundation](001-project-foundation.md)       | —                 | §3, §4, §5                                | in progress |
+| 002 | [Data model](002-data-model.md)                       | 001               | §6                                        | pending     |
+| 003 | [Scoring service](003-scoring-service.md)             | 002               | §7, §8.2, §11.1–11.2                      | pending     |
+| 004 | [Seeder and sample data](004-seeder.md)               | 002, 003          | §10                                       | pending     |
+| 005 | [Applications resource](005-applications-resource.md) | 002, 003          | §5, §8.1, §9.1, §12                       | pending     |
+| 006 | [CSV import](006-csv-import.md)                       | 003, 005          | §8.1, §9.2, §11.3                         | pending     |
+| 007 | [Assessor queue](007-assessor-queue.md)               | 003, 005          | §8.2, §9.3                                | pending     |
+| 008 | [Home survey](008-home-survey.md)                     | 007               | §5, §9.4                                  | pending     |
+| 009 | [Final decision](009-final-decision.md)               | 008               | §5, §9.5                                  | pending     |
+| 010 | [Audit log](010-audit-log.md)                         | 002               | §9.6                                      | pending     |
+| 011 | [Test suite](011-test-suite.md)                       | 005–010           | §11, §14                                  | pending     |
+| 012 | [README and verification](012-readme-and-verification.md) | 001–011       | §13, §14                                  | pending     |
+
+## Conventions
+
+- One ticket is roughly one small commit, or a short series of small commits. PRD §14 requires a clean, meaningful history.
+- The PRD wins when a ticket and the PRD disagree.
+- Every assumption listed under a ticket's "Decisions" section must also appear in the README under "Assumptions and Technical Decisions".
+- Before closing a ticket: run the narrowest tests for the slice, then `vendor/bin/pint --dirty --format agent`.
+- Tests use Pest with `RefreshDatabase` and factories. No test may depend on the seeded demo database.
+- The seeder writes with bulk inserts and bypasses Eloquent events, so demo data does not pollute the audit log.
+
+## Decisions tracked across tickets
+
+- Import CSV has no document columns; document score is 0 until an operator uploads files.
+- Rejecting an application ends at status `assessed`; only a proceed decision reaches `survey_pending`.
+- Override means a decision against the automatic category: proceed when the category is `tidak`, or reject when it is `direkomendasikan`. `dipertimbangkan` allows either decision without override.
+- Workflow lists (queue, survey, final decision) are Filament pages over the `applications` table, not one resource per stage. This keeps the smallest code; §12's expected structure is a guide.
+- Demo accounts use the PRD's `@sibantu.test` addresses verbatim, even though the product is named Bantu Sekolah.
