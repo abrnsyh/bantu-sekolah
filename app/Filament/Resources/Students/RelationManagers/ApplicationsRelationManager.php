@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Students\RelationManagers;
 
+use App\Filament\Resources\Applications\ApplicationResource;
+use App\Models\Application;
 use Filament\Actions\ViewAction;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables\Columns\TextColumn;
@@ -39,7 +41,8 @@ class ApplicationsRelationManager extends RelationManager
                     ->placeholder('—'),
             ])
             ->recordActions([
-                ViewAction::make(),
+                ViewAction::make()
+                    ->url(fn (Application $record): string => ApplicationResource::getUrl('view', ['record' => $record])),
             ]);
     }
 }
