@@ -1,7 +1,9 @@
 <?php
 
-test('the application returns a successful response', function () {
-    $response = $this->get('/');
+test('the panel redirects guests to the login page', function () {
+    $this->get('/admin')->assertRedirect('/admin/login');
+});
 
-    $response->assertStatus(200);
+test('the panel exposes no registration route', function () {
+    $this->get('/admin/register')->assertNotFound();
 });
