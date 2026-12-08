@@ -1,6 +1,6 @@
 # 012 — README and verification
 
-- Status: pending
+- Status: done
 - Depends on: 001–011
 - PRD: §13, §14
 
@@ -28,16 +28,16 @@ Mention the demo emails verbatim, including the `@sibantu.test` domain.
 
 Run through §14 on a clean clone or fresh database:
 
-- [ ] `composer install`, `.env` copy, `key:generate`, `migrate --seed`, `serve` needs nothing else.
-- [ ] Three demo accounts log in; each role sees only its menus and is blocked from other pages.
-- [ ] ≥ 1,100 students; tables paginate, filter, and sort without slowdown.
-- [ ] `import_demo.csv` gives the documented success/failure report.
-- [ ] Score, category, breakdown, and flags match §7 values.
-- [ ] Override requires notes and appears in the audit log.
-- [ ] Full flow from application to final decision is demoable.
-- [ ] `php artisan test` passes.
-- [ ] README covers §13.
-- [ ] Git history is small, meaningful commits, no secrets or generated files.
+- [x] `composer install`, `.env` copy, `key:generate`, `migrate --seed`, `serve` needs nothing else.
+- [x] Three demo accounts log in; each role sees only its menus and is blocked from other pages.
+- [x] ≥ 1,100 students; tables paginate, filter, and sort without slowdown.
+- [x] `import_demo.csv` gives the documented success/failure report.
+- [x] Score, category, breakdown, and flags match §7 values.
+- [x] Override requires notes and appears in the audit log.
+- [x] Full flow from application to final decision is demoable.
+- [x] `php artisan test` passes.
+- [x] README covers §13.
+- [x] Git history is small, meaningful commits, no secrets or generated files.
 
 ### Optional
 
@@ -50,9 +50,9 @@ The §9.7 dashboard (four numbers) only if time remains. Skip it by default; it 
 
 ## Acceptance criteria
 
-- [ ] Every §14 checkbox passes on a fresh clone.
-- [ ] The README's commands work exactly as written on Windows with Laravel Herd.
-- [ ] No leftover debug code, unused imports, or commented-out blocks.
+- [x] Every §14 checkbox passes on a fresh clone.
+- [x] The README's commands work exactly as written on Windows with Laravel Herd.
+- [x] No leftover debug code, unused imports, or commented-out blocks.
 
 ## Decisions
 
