@@ -15,11 +15,11 @@ final class ApplicationValidation
     /**
      * @return array<string, list<mixed>>
      */
-    public static function studentRules(): array
+    public static function studentFormatRules(): array
     {
         return [
-            'nisn' => ['required', 'digits:10', Rule::unique('students', 'nisn')],
-            'nik' => ['required', 'digits:16', Rule::unique('students', 'nik')],
+            'nisn' => ['required', 'digits:10'],
+            'nik' => ['required', 'digits:16'],
             'name' => ['required', 'string', 'max:255'],
             'class_name' => ['required', 'string', 'max:255'],
             'gender' => ['required', Rule::in(['L', 'P'])],
@@ -31,11 +31,21 @@ final class ApplicationValidation
     /**
      * @return array<string, list<mixed>>
      */
-    public static function applicationRules(): array
+    public static function studentRules(): array
+    {
+        $rules = self::studentFormatRules();
+        $rules['nisn'][] = Rule::unique('students', 'nisn');
+        $rules['nik'][] = Rule::unique('students', 'nik');
+
+        return $rules;
+    }
+
+    /**
+     * @return array<string, list<mixed>>
+     */
+    public static function applicationFieldRules(): array
     {
         return [
-            'student_id' => ['required', 'integer', Rule::exists('students', 'id')],
-            'academic_year' => ['required', 'string', 'max:20'],
             'total_income' => ['nullable', 'integer', 'min:0'],
             'family_members' => ['nullable', 'integer', 'min:1'],
             'school_children' => ['nullable', 'integer', 'min:1'],
@@ -45,6 +55,42 @@ final class ApplicationValidation
             'building_type' => ['nullable', Rule::enum(BuildingType::class)],
             'electricity' => ['nullable', Rule::enum(Electricity::class)],
         ];
+    }
+
+    /**
+     * @return array<string, list<mixed>>
+     */
+    public static function applicationRules(): array
+    {
+        return array_merge([
+            'student_id' => ['required', 'integer', Rule::exists('students', 'id')],
+            'academic_year' => ['required', 'string', 'max:20'],
+        ], self::applicationFieldRules());
+    }
+
+    /**
+     * @return array<string, list<mixed>>
+     */
+    public static function importRules(): array
+    {
+        return array_merge(
+            self::studentFormatRules(),
+            ['academic_year' => ['required', 'string', 'max:20']],
+            self::applicationFieldRules(),
+        );
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    public static function schoolChildrenExceedsFamilyMembers(array $data): bool
+    {
+        $familyMembers = $data['family_members'] ?? null;
+        $schoolChildren = $data['school_children'] ?? null;
+
+        return filled($familyMembers)
+            && filled($schoolChildren)
+            && ((int) $schoolChildren > (int) $familyMembers);
     }
 
     public static function applicationExists(int $studentId, string $academicYear, ?int $ignoreId = null): bool

@@ -1,6 +1,6 @@
 # 006 — CSV import
 
-- Status: pending
+- Status: done
 - Depends on: 003, 005
 - PRD: §8.1, §9.2, §11.3
 
@@ -50,12 +50,12 @@ nisn,nik,name,class_name,gender,birth_date,address,academic_year,total_income,fa
 
 ## Acceptance criteria
 
-- [ ] Importing `import_demo.csv` reports the exact success/failure counts, and each failed row states its reason.
-- [ ] Valid rows appear as `scored` with score rows.
-- [ ] Duplicate NIK in the file fails only that row.
-- [ ] Invalid enum fails only that row.
-- [ ] A row with missing required values is saved as `draft` and reported as a warning.
-- [ ] Importing the same file twice fails the second pass on duplicates instead of creating duplicates.
+- [x] Importing `import_demo.csv` reports the exact success/failure counts, and each failed row states its reason.
+- [x] Valid rows appear as `scored` with score rows.
+- [x] Duplicate NIK in the file fails only that row.
+- [x] Invalid enum fails only that row.
+- [x] A row with missing required values is saved as `draft` and reported as a warning.
+- [x] Importing the same file twice fails the second pass on duplicates instead of creating duplicates.
 
 ## Tests
 

@@ -74,13 +74,10 @@ class ApplicationForm
                             ->numeric()
                             ->rules(ApplicationValidation::applicationRules()['school_children'])
                             ->rule(fn (Get $get): Closure => function (string $attribute, mixed $value, Closure $fail) use ($get): void {
-                                $familyMembers = $get('family_members');
-
-                                if (blank($value) || blank($familyMembers)) {
-                                    return;
-                                }
-
-                                if ((int) $value > (int) $familyMembers) {
+                                if (ApplicationValidation::schoolChildrenExceedsFamilyMembers([
+                                    'family_members' => $get('family_members'),
+                                    'school_children' => $value,
+                                ])) {
                                     $fail('Jumlah anak sekolah tidak boleh melebihi jumlah anggota keluarga.');
                                 }
                             }),
