@@ -1,6 +1,6 @@
 # 010 — Audit log
 
-- Status: pending
+- Status: done
 - Depends on: 002
 - PRD: §9.6
 
@@ -38,11 +38,11 @@ Create `AuditLogResource` under `app/Filament/Resources`, admin only:
 
 ## Acceptance criteria
 
-- [ ] Creating, updating, and deleting an assessment, survey, or final decision writes a log row with correct old/new values.
-- [ ] An assessor override, which updates both the application and creates an assessment, is recorded and traceable from the application.
-- [ ] The admin page is read-only and filterable by application.
-- [ ] Operators and assessors cannot open it.
-- [ ] No log row is written for audit log changes themselves.
+- [x] Creating, updating, and deleting an assessment, survey, or final decision writes a log row with correct old/new values.
+- [x] An assessor override, which updates both the application and creates an assessment, is recorded and traceable from the application.
+- [x] The admin page is read-only and filterable by application.
+- [x] Operators and assessors cannot open it.
+- [x] No log row is written for audit log changes themselves.
 
 ## Tests
 
