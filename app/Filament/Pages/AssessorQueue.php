@@ -4,17 +4,24 @@ namespace App\Filament\Pages;
 
 use App\Enums\ApplicationStatus;
 use App\Enums\AssessmentDecision;
+use App\Enums\DocumentType;
 use App\Enums\ScoreCategory;
 use App\Enums\UserRole;
 use App\Models\Application;
 use App\Models\Assessment;
+use App\Models\Document;
 use App\Models\ScoreResult;
 use App\Models\Student;
 use App\Models\User;
+use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
+use Filament\Infolists\Components\RepeatableEntry;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
+use Filament\Schemas\Components\Tabs;
+use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Concerns\InteractsWithTable;
@@ -24,6 +31,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class AssessorQueue extends Page implements HasTable
 {
@@ -178,13 +186,119 @@ class AssessorQueue extends Page implements HasTable
                     ->label('Detail')
                     ->icon(Heroicon::OutlinedEye)
                     ->modalHeading(fn (Application $record): string => 'Detail: '.$record->student?->name)
-                    ->modalContent(fn (Application $record) => view('filament.pages.partials.application-detail', [
-                        'application' => $record->loadMissing(['student', 'scoreResult', 'documents']),
-                        'flagLabels' => self::FLAG_LABELS,
-                        'flagColors' => self::FLAG_COLORS,
-                    ]))
                     ->modalSubmitAction(false)
-                    ->modalCancelActionLabel('Tutup'),
+                    ->modalCancelActionLabel('Tutup')
+                    ->stickyModalHeader()
+                    ->stickyModalFooter()
+                    ->schema([
+                        Tabs::make('Detail Aplikasi')
+                            ->tabs([
+                                Tab::make('Data Siswa')
+                                    ->columns(['sm' => 2])
+                                    ->schema([
+                                        TextEntry::make('student.name')->label('Nama'),
+                                        TextEntry::make('student.nisn')->label('NISN'),
+                                        TextEntry::make('student.nik')->label('NIK'),
+                                        TextEntry::make('student.class_name')->label('Kelas'),
+                                        TextEntry::make('student.gender')
+                                            ->label('Jenis Kelamin')
+                                            ->formatStateUsing(fn (?string $state): string => match ($state) {
+                                                'L' => 'Laki-laki',
+                                                'P' => 'Perempuan',
+                                                default => '—',
+                                            }),
+                                        TextEntry::make('student.birth_date')
+                                            ->label('Tanggal Lahir')
+                                            ->date('d M Y'),
+                                        TextEntry::make('student.address')
+                                            ->label('Alamat')
+                                            ->columnSpanFull(),
+                                    ]),
+                                Tab::make('Data Keluarga')
+                                    ->columns(['sm' => 2])
+                                    ->schema([
+                                        TextEntry::make('academic_year')->label('Tahun Ajaran'),
+                                        TextEntry::make('total_income')
+                                            ->label('Penghasilan per Bulan')
+                                            ->formatStateUsing(fn (?int $state): string => 'Rp '.number_format((int) $state, 0, ',', '.')),
+                                        TextEntry::make('family_members')->label('Anggota Keluarga')->numeric(),
+                                        TextEntry::make('school_children')->label('Anak Sekolah')->numeric(),
+                                        TextEntry::make('parent_status')
+                                            ->label('Status Orang Tua')
+                                            ->formatStateUsing(fn (?BackedEnum $state): string => self::enumLabel($state)),
+                                        TextEntry::make('father_job')
+                                            ->label('Pekerjaan Ayah')
+                                            ->formatStateUsing(fn (?BackedEnum $state): string => self::enumLabel($state)),
+                                        TextEntry::make('house_status')
+                                            ->label('Status Rumah')
+                                            ->formatStateUsing(fn (?BackedEnum $state): string => self::enumLabel($state)),
+                                        TextEntry::make('building_type')
+                                            ->label('Jenis Bangunan')
+                                            ->formatStateUsing(fn (?BackedEnum $state): string => self::enumLabel($state)),
+                                        TextEntry::make('electricity')
+                                            ->label('Daya Listrik')
+                                            ->formatStateUsing(fn (?BackedEnum $state): string => self::enumLabel($state)),
+                                    ]),
+                                Tab::make('Hasil Skor')
+                                    ->columns(['sm' => 2])
+                                    ->schema([
+                                        TextEntry::make('scoreResult.total_score')
+                                            ->label('Skor Total')
+                                            ->numeric(decimalPlaces: 1),
+                                        TextEntry::make('scoreResult.category')
+                                            ->label('Kategori')
+                                            ->badge()
+                                            ->formatStateUsing(fn (?ScoreCategory $state): string => self::enumLabel($state))
+                                            ->color(fn (?ScoreCategory $state): string => match ($state) {
+                                                ScoreCategory::Direkomendasikan => 'success',
+                                                ScoreCategory::Dipertimbangkan => 'warning',
+                                                ScoreCategory::Tidak => 'danger',
+                                                default => 'gray',
+                                            }),
+                                        TextEntry::make('score_breakdown')
+                                            ->label('Rincian Skor')
+                                            ->state(fn (Application $record): array => collect($record->scoreResult?->breakdown ?? [])
+                                                ->map(fn (array $value, string $key): string => ucfirst(str_replace('_', ' ', $key)).': '.$value[0].' / '.$value[1])
+                                                ->values()
+                                                ->all())
+                                            ->listWithLineBreaks()
+                                            ->bulleted()
+                                            ->placeholder('—')
+                                            ->columnSpanFull(),
+                                        TextEntry::make('scoreResult.flags')
+                                            ->label('Flag')
+                                            ->badge()
+                                            ->listWithLineBreaks()
+                                            ->formatStateUsing(fn (string $state): string => self::flagLabel($state))
+                                            ->color(fn (string $state): string => self::FLAG_COLORS[$state] ?? 'warning')
+                                            ->placeholder('Tidak ada')
+                                            ->columnSpanFull(),
+                                    ]),
+                                Tab::make('Dokumen')
+                                    ->schema([
+                                        RepeatableEntry::make('documents')
+                                            ->hiddenLabel()
+                                            ->schema([
+                                                TextEntry::make('type')
+                                                    ->label('Jenis')
+                                                    ->badge()
+                                                    ->formatStateUsing(fn (DocumentType $state): string => match ($state) {
+                                                        DocumentType::Sktm => 'Surat Keterangan Tidak Mampu (SKTM)',
+                                                        DocumentType::Kk => 'Kartu Keluarga (KK)',
+                                                        DocumentType::SuratPenghasilan => 'Surat Penghasilan',
+                                                    }),
+                                                TextEntry::make('file_path')
+                                                    ->label('Berkas')
+                                                    ->color('primary')
+                                                    ->formatStateUsing(fn (string $state): string => basename($state))
+                                                    ->url(fn (Document $record): string => Storage::disk('public')->url($record->file_path))
+                                                    ->openUrlInNewTab(),
+                                            ])
+                                            ->columns(['sm' => 2])
+                                            ->placeholder('Belum ada dokumen'),
+                                    ]),
+                            ]),
+                    ]),
                 Action::make('proceed')
                     ->label('Lanjut Survei')
                     ->icon(Heroicon::OutlinedCheckCircle)
@@ -286,5 +400,10 @@ class AssessorQueue extends Page implements HasTable
     private static function flagLabel(string $flag): string
     {
         return self::FLAG_LABELS[$flag] ?? $flag;
+    }
+
+    private static function enumLabel(?BackedEnum $state): string
+    {
+        return $state === null ? '—' : ucfirst(str_replace('_', ' ', $state->value));
     }
 }
