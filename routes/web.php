@@ -3,6 +3,11 @@
 use App\Http\Controllers\StudentApplicationController;
 use Illuminate\Support\Facades\Route;
 
+Route::get("/", function () {
+    // TODO: add home page that has link to admin login or daftar
+   return redirect("/daftar");
+});
+
 Route::get('/daftar', [StudentApplicationController::class, 'create'])
     ->name('student.create');
 
