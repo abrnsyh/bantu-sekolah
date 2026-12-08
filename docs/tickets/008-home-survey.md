@@ -1,6 +1,6 @@
 # 008 — Home survey
 
-- Status: pending
+- Status: done
 - Depends on: 007
 - PRD: §5, §9.4
 
@@ -46,10 +46,10 @@ On save:
 
 ## Acceptance criteria
 
-- [ ] Queue lists only `survey_pending` applications and the CSV matches the visible filters.
-- [ ] Saving a survey stores the checklist, result, notes, surveyor, and timestamp, and moves status to `surveyed`.
-- [ ] An application can have only one survey.
-- [ ] Operators cannot access the survey queue.
+- [x] Queue lists only `survey_pending` applications and the CSV matches the visible filters.
+- [x] Saving a survey stores the checklist, result, notes, surveyor, and timestamp, and moves status to `surveyed`.
+- [x] An application can have only one survey.
+- [x] Operators cannot access the survey queue.
 
 ## Tests
 

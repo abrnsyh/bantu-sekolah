@@ -11,7 +11,7 @@ Implementation plan derived from [`../PRD.md`](../PRD.md). Work top to bottom. A
 | 005 | [Applications resource](005-applications-resource.md) | 002, 003          | §5, §8.1, §9.1, §12                       | done        |
 | 006 | [CSV import](006-csv-import.md)                       | 003, 005          | §8.1, §9.2, §11.3                         | done        |
 | 007 | [Assessor queue](007-assessor-queue.md)               | 003, 005          | §8.2, §9.3                                | done        |
-| 008 | [Home survey](008-home-survey.md)                     | 007               | §5, §9.4                                  | pending     |
+| 008 | [Home survey](008-home-survey.md)                     | 007               | §5, §9.4                                  | done        |
 | 009 | [Final decision](009-final-decision.md)               | 008               | §5, §9.5                                  | pending     |
 | 010 | [Audit log](010-audit-log.md)                         | 002               | §9.6                                      | pending     |
 | 011 | [Test suite](011-test-suite.md)                       | 005–010           | §11, §14                                  | pending     |

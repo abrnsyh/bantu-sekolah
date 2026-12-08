@@ -206,11 +206,11 @@ class DemoDataSeeder extends Seeder
                     'application_id' => $id,
                     'surveyor_id' => $assessorId,
                     'checklist' => json_encode([
-                        'housing_matches' => $faker->boolean(80),
-                        'household_items' => $faker->boolean(70),
-                        'vehicles' => $faker->boolean(60),
-                        'economic_condition_matches' => $surveyResult === SurveyResult::Sesuai,
-                        'interview_result' => $surveyResult === SurveyResult::Sesuai,
+                        'rumah_sesuai_data' => $faker->boolean(80),
+                        'barang_rumah_tangga' => $faker->boolean(70),
+                        'kendaraan' => $faker->boolean(60),
+                        'kondisi_ekonomi_sesuai_sktm' => $surveyResult === SurveyResult::Sesuai,
+                        'hasil_wawancara' => $surveyResult === SurveyResult::Sesuai,
                     ]),
                     'result' => $surveyResult->value,
                     'notes' => $surveyResult === SurveyResult::Sesuai
