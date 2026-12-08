@@ -14,6 +14,7 @@ use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
@@ -61,7 +62,7 @@ class SurveyQueue extends Page implements HasTable
             ->query(
                 Application::query()
                     ->whereIn('status', [ApplicationStatus::SurveyPending, ApplicationStatus::Surveyed])
-                    ->with(['student', 'scoreResult', 'homeSurvey']),
+                    ->with(['student', 'scoreResult', 'homeSurvey', 'assessment']),
             )
             ->defaultSort('applications.id', 'desc')
             ->columns([
@@ -86,6 +87,16 @@ class SurveyQueue extends Page implements HasTable
                     ->formatStateUsing(fn (mixed $state): string => $state instanceof ScoreCategory
                         ? $state->value
                         : (string) $state),
+                TextColumn::make('survey_status')
+                    ->label('Status Survei')
+                    ->badge()
+                    ->state(fn (Application $record): string => self::surveyStatus($record))
+                    ->color(fn (string $state): string => match ($state) {
+                        'Sesuai' => 'success',
+                        'Tidak sesuai' => 'danger',
+                        'Belum disurvei' => 'warning',
+                        default => 'gray',
+                    }),
                 TextColumn::make('student.address')
                     ->label('Alamat')
                     ->wrap(),
@@ -148,6 +159,7 @@ class SurveyQueue extends Page implements HasTable
                                 'tahun_ajaran',
                                 'skor',
                                 'kategori',
+                                'status_survei',
                                 'alamat',
                             ], ',', '"', '\\');
 
@@ -159,6 +171,7 @@ class SurveyQueue extends Page implements HasTable
                                     $application->academic_year,
                                     $application->scoreResult?->total_score,
                                     $application->scoreResult?->category?->value,
+                                    self::surveyStatus($application),
                                     $application->student?->address,
                                 ], ',', '"', '\\');
                             }
@@ -190,6 +203,11 @@ class SurveyQueue extends Page implements HasTable
                         ];
                     })
                     ->schema([
+                        TextEntry::make('assessor_notes')
+                            ->label('Catatan Asesor')
+                            ->state(fn (Application $record): ?string => $record->assessment?->notes)
+                            ->placeholder('Tidak ada catatan dari asesor.')
+                            ->columnSpanFull(),
                         Toggle::make('checklist.rumah_sesuai_data')
                             ->label('Rumah sesuai data'),
                         Toggle::make('checklist.barang_rumah_tangga')
@@ -214,6 +232,19 @@ class SurveyQueue extends Page implements HasTable
                     ])
                     ->action(fn (Application $record, array $data) => $this->saveSurvey($record, $data)),
             ]);
+    }
+
+    private static function surveyStatus(Application $application): string
+    {
+        if ($application->status === ApplicationStatus::SurveyPending) {
+            return 'Belum disurvei';
+        }
+
+        return match ($application->homeSurvey?->result) {
+            SurveyResult::Sesuai => 'Sesuai',
+            SurveyResult::TidakSesuai => 'Tidak sesuai',
+            default => 'Survei selesai',
+        };
     }
 
     /**
