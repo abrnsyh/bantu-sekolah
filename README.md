@@ -18,6 +18,7 @@ Kategori skor: `≥ 70` direkomendasikan, `50–69.9` dipertimbangkan, dan `< 50
 ## 3. Asumsi dan Keputusan Teknis
 
 - Laravel, Filament, dan SQLite dipilih agar aplikasi mudah dijalankan tanpa Docker, Redis, atau queue worker.
+- Zona waktu aplikasi memakai `Asia/Jakarta` melalui `APP_TIMEZONE`, dengan fallback `UTC` di `config/app.php`.
 - Skor menggunakan aturan berbobot, bukan machine learning. Belum tersedia data hasil bantuan untuk melatih atau memvalidasi model; bobot ada di `config/scoring.php` dan perlu divalidasi dengan data nyata.
 - Role tetap (`operator`, `asesor`, `admin`) diatur melalui policy. Siswa tidak perlu akun karena pengajuan publik memang diminta.
 - Dokumen dan data demo bersifat sintetis. Tidak ada verifikasi dokumen eksternal. Deployment publik tidak diperlukan.
