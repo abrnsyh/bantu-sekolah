@@ -1,6 +1,6 @@
 # 001 — Project foundation
 
-- Status: in progress
+- Status: done
 - Depends on: none
 - PRD: §3, §4, §5, §14
 
@@ -27,10 +27,10 @@ The application boots on SQLite with a Filament panel, three fixed roles, and em
 
 ## Acceptance criteria
 
-- [ ] Fresh clone: `composer install`, copy `.env.example` to `.env`, `php artisan key:generate`, `php artisan migrate` succeeds on SQLite with no extra services.
-- [ ] `/admin` redirects unauthenticated users to the login page. No registration page or route exists.
-- [ ] `User::factory()->operator()`, `->asesor()`, and `->admin()` exist and persist the right role.
-- [ ] `UserRole` is cast on the model; invalid values fail to cast.
+- [x] Fresh clone: `composer install`, copy `.env.example` to `.env`, `php artisan key:generate`, `php artisan migrate` succeeds on SQLite with no extra services.
+- [x] `/admin` redirects unauthenticated users to the login page. No registration page or route exists.
+- [x] `User::factory()->operator()`, `->asesor()`, and `->admin()` exist and persist the right role.
+- [x] `UserRole` is cast on the model; invalid values fail to cast.
 
 ## Tests
 
