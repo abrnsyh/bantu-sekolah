@@ -21,6 +21,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
+use Filament\Support\Enums\Alignment;
 
 class ApplicationForm
 {
@@ -57,7 +58,8 @@ class ApplicationForm
                             ->maxLength(20)
                             ->required(),
                     ])
-                    ->columns(2),
+                    ->columns(['sm' => 2])
+                    ->columnSpanFull(),
                 Section::make('Data Keluarga')
                     ->schema([
                         TextInput::make('total_income')
@@ -102,28 +104,42 @@ class ApplicationForm
                             ->options(Electricity::class)
                             ->rules(ApplicationValidation::applicationRules()['electricity']),
                     ])
-                    ->columns(2),
+                    ->columns(['sm' => 2, 'xl' => 4])
+                    ->columnSpanFull(),
                 Section::make('Dokumen')
                     ->schema([
                         Repeater::make('documents')
+                            ->hiddenLabel()
                             ->relationship()
                             ->schema([
                                 Select::make('type')
                                     ->label('Jenis Dokumen')
                                     ->options(DocumentType::class)
+                                    ->live()
                                     ->required(),
+                                DatePicker::make('expired_at')
+                                    ->label('Masa Berlaku'),
                                 FileUpload::make('file_path')
                                     ->label('File')
                                     ->disk('public')
                                     ->directory('documents')
+                                    ->columnSpanFull()
                                     ->required(),
-                                DatePicker::make('expired_at')
-                                    ->label('Masa Berlaku'),
                             ])
-                            ->columns(3)
+                            ->columns(['sm' => 2])
+                            ->defaultItems(0)
+                            ->reorderable(false)
+                            ->itemLabel(fn (array $state): string => match ($state['type'] ?? null) {
+                                DocumentType::Sktm->value => 'Surat Keterangan Tidak Mampu (SKTM)',
+                                DocumentType::Kk->value => 'Kartu Keluarga (KK)',
+                                DocumentType::SuratPenghasilan->value => 'Surat Penghasilan',
+                                default => 'Dokumen',
+                            })
                             ->addActionLabel('Tambah Dokumen')
+                            ->addActionAlignment(Alignment::Start)
                             ->columnSpanFull(),
-                    ]),
+                    ])
+                    ->columnSpanFull(),
             ]);
     }
 }
