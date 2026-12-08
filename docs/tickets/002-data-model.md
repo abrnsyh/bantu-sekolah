@@ -1,6 +1,6 @@
 # 002 — Data model
 
-- Status: pending
+- Status: done
 - Depends on: 001
 - PRD: §6
 
@@ -58,10 +58,10 @@ Factory for every model, with states for application status, score category, ass
 
 ## Acceptance criteria
 
-- [ ] `php artisan migrate:fresh` creates every table with the exact names, columns, uniques, FKs, and indexes.
-- [ ] Creating two applications for the same student and academic year fails at the database level.
-- [ ] Every relationship resolves and every enum column round-trips through its enum.
-- [ ] Factories create valid related records without manual attribute wiring.
+- [x] `php artisan migrate:fresh` creates every table with the exact names, columns, uniques, FKs, and indexes.
+- [x] Creating two applications for the same student and academic year fails at the database level.
+- [x] Every relationship resolves and every enum column round-trips through its enum.
+- [x] Factories create valid related records without manual attribute wiring.
 
 ## Tests
 
