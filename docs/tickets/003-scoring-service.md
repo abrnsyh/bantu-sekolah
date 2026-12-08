@@ -1,6 +1,6 @@
 # 003 — Scoring service
 
-- Status: pending
+- Status: done
 - Depends on: 002
 - PRD: §7, §8.2, §11.1–11.2
 
