@@ -1,6 +1,6 @@
 # 004 — Seeder and sample data
 
-- Status: pending
+- Status: done
 - Depends on: 002, 003
 - PRD: §10
 
@@ -67,12 +67,12 @@ Bulk insert students and applications in chunks of a few hundred, compute scores
 
 ## Acceptance criteria
 
-- [ ] `php artisan migrate:fresh --seed` finishes in under a minute and creates ≥ 1,100 students with applications.
-- [ ] The four category buckets are all populated; the score distribution is plausible.
-- [ ] All five injected problem types appear and produce the expected flags or `draft` status.
-- [ ] Each later-stage table has demo rows and the status counts match the rows.
-- [ ] Demo accounts log in and see populated pages.
-- [ ] Both sample CSV files exist at the documented paths.
+- [x] `php artisan migrate:fresh --seed` finishes in under a minute and creates ≥ 1,100 students with applications.
+- [x] The four category buckets are all populated; the score distribution is plausible.
+- [x] All five injected problem types appear and produce the expected flags or `draft` status.
+- [x] Each later-stage table has demo rows and the status counts match the rows.
+- [x] Demo accounts log in and see populated pages.
+- [x] Both sample CSV files exist at the documented paths.
 
 ## Tests
 

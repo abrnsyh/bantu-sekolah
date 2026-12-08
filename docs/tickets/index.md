@@ -7,7 +7,7 @@ Implementation plan derived from [`../PRD.md`](../PRD.md). Work top to bottom. A
 | 001 | [Project foundation](001-project-foundation.md)       | —                 | §3, §4, §5                                | done        |
 | 002 | [Data model](002-data-model.md)                       | 001               | §6                                        | done        |
 | 003 | [Scoring service](003-scoring-service.md)             | 002               | §7, §8.2, §11.1–11.2                      | done        |
-| 004 | [Seeder and sample data](004-seeder.md)               | 002, 003          | §10                                       | pending     |
+| 004 | [Seeder and sample data](004-seeder.md)               | 002, 003          | §10                                       | done        |
 | 005 | [Applications resource](005-applications-resource.md) | 002, 003          | §5, §8.1, §9.1, §12                       | pending     |
 | 006 | [CSV import](006-csv-import.md)                       | 003, 005          | §8.1, §9.2, §11.3                         | pending     |
 | 007 | [Assessor queue](007-assessor-queue.md)               | 003, 005          | §8.2, §9.3                                | pending     |
