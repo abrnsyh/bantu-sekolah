@@ -21,6 +21,11 @@ class ApplicationsRelationManager extends RelationManager
             ->recordTitleAttribute('academic_year')
             ->defaultSort('id', 'desc')
             ->columns([
+                TextColumn::make('id')
+                    ->label('ID')
+                    ->formatStateUsing(fn (int $state): string => '#'.$state)
+                    ->searchable()
+                    ->sortable(),
                 TextColumn::make('academic_year')
                     ->label('Tahun Ajaran')
                     ->searchable(),

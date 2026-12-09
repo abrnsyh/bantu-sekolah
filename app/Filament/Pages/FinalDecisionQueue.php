@@ -53,6 +53,11 @@ class FinalDecisionQueue extends Page implements HasTable
             )
             ->defaultSort('applications.id', 'desc')
             ->columns([
+                TextColumn::make('id')
+                    ->label('ID')
+                    ->formatStateUsing(fn (int $state): string => '#'.$state)
+                    ->searchable()
+                    ->sortable(),
                 TextColumn::make('student.name')
                     ->label('Nama')
                     ->searchable(),

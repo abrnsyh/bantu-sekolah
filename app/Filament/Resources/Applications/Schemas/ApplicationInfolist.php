@@ -5,12 +5,14 @@ namespace App\Filament\Resources\Applications\Schemas;
 use App\Enums\DocumentType;
 use App\Models\Application;
 use App\Models\Document;
+use App\Services\ApplicationProgress;
 use App\Services\ApplicationScoreSummary;
 use BackedEnum;
 use Filament\Infolists\Components\RepeatableEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Text;
+use Filament\Schemas\Components\View;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\FontWeight;
 use Illuminate\Support\Facades\Storage;
@@ -21,6 +23,12 @@ class ApplicationInfolist
     {
         return $schema
             ->components([
+                Section::make('Progres Aplikasi')
+                    ->columnSpanFull()
+                    ->schema([
+                        View::make('filament.applications.progress')
+                            ->viewData(fn (Application $record): array => ApplicationProgress::for($record)),
+                    ]),
                 Section::make('Data Siswa')
                     ->columns(['sm' => 2, 'lg' => 3])
                     ->columnSpanFull()
@@ -47,6 +55,9 @@ class ApplicationInfolist
                     ->columns(['sm' => 2, 'lg' => 3])
                     ->columnSpanFull()
                     ->schema([
+                        TextEntry::make('id')
+                            ->label('ID Aplikasi')
+                            ->formatStateUsing(fn (int $state): string => '#'.$state),
                         TextEntry::make('academic_year')->label('Tahun Ajaran'),
                         TextEntry::make('status')->label('Status')->badge(),
                         TextEntry::make('total_income')

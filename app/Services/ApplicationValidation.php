@@ -106,6 +106,11 @@ final class ApplicationValidation
             : ($year - 1).'/'.$year;
     }
 
+    public static function fatherJobIsRequired(?string $parentStatus): bool
+    {
+        return ! in_array($parentStatus, [ParentStatus::Yatim->value, ParentStatus::YatimPiatu->value], true);
+    }
+
     /**
      * @param  array<string, mixed>  $data
      */

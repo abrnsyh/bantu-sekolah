@@ -17,6 +17,7 @@ use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
@@ -57,6 +58,16 @@ class ApplicationForm
                             ->rules(ApplicationValidation::applicationRules()['academic_year'])
                             ->maxLength(20)
                             ->required(),
+                        Textarea::make('student_address')
+                            ->label('Alamat Siswa')
+                            ->rules(ApplicationValidation::studentFormatRules()['address'])
+                            ->columnSpanFull()
+                            ->visible(fn (string $operation): bool => $operation === 'edit')
+                            ->afterStateHydrated(function (Textarea $component, ?Application $record): void {
+                                if ($record?->student !== null) {
+                                    $component->state($record->student->address);
+                                }
+                            }),
                     ])
                     ->columns(['sm' => 2])
                     ->columnSpanFull(),

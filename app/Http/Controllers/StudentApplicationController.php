@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\DocumentType;
+use App\Enums\FatherJob;
 use App\Http\Requests\StudentApplicationRequest;
 use App\Models\Application;
 use App\Models\Document;
@@ -42,7 +43,9 @@ class StudentApplicationController extends Controller
                 'family_members' => $data['family_members'],
                 'school_children' => $data['school_children'],
                 'parent_status' => $data['parent_status'],
-                'father_job' => $data['father_job'],
+                'father_job' => ApplicationValidation::fatherJobIsRequired($data['parent_status'])
+                    ? $data['father_job']
+                    : FatherJob::TidakBekerja->value,
                 'house_status' => $data['house_status'],
                 'building_type' => $data['building_type'],
                 'electricity' => $data['electricity'],

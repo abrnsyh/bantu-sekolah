@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\ApplicationStatus;
+use App\Enums\FatherJob;
 use App\Models\Application;
 use App\Models\AuditLog;
 use App\Models\Document;
@@ -67,6 +68,24 @@ test('a guest submits a complete application with documents', function () {
         ->assertOk()
         ->assertSee('#'.$application->getKey())
         ->assertSee('scored');
+});
+
+test('a fatherless application does not require a father job', function (string $parentStatus) {
+    $this->post(route('student.store'), validPortalData([
+        'parent_status' => $parentStatus,
+        'father_job' => '',
+    ]))->assertSessionHasNoErrors();
+
+    expect(Application::sole()->father_job)->toBe(FatherJob::TidakBekerja);
+})->with(['yatim', 'yatim_piatu']);
+
+test('a non-orphan application still requires a father job', function () {
+    $this->post(route('student.store'), validPortalData([
+        'parent_status' => 'lengkap',
+        'father_job' => '',
+    ]))->assertSessionHasErrors('father_job');
+
+    expect(Application::query()->count())->toBe(0);
 });
 
 test('invalid student data returns field errors and creates nothing', function (array $overrides, string $field) {
