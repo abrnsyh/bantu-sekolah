@@ -7,13 +7,16 @@ use App\Enums\ScoreCategory;
 use App\Enums\SurveyResult;
 use App\Models\Application;
 use App\Models\Document;
+use App\Services\ApplicationProgress;
 use App\Services\ApplicationScoreSummary;
 use BackedEnum;
 use Filament\Infolists\Components\RepeatableEntry;
 use Filament\Infolists\Components\TextEntry;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Components\Text;
+use Filament\Schemas\Components\View;
 use Filament\Support\Enums\FontWeight;
 use Illuminate\Support\Facades\Storage;
 
@@ -49,6 +52,12 @@ final class ApplicationDetailSchema
     public static function components(bool $includeSurveyResult = false): array
     {
         return [
+            Section::make('Progres Aplikasi')
+                ->columnSpanFull()
+                ->schema([
+                    View::make('filament.applications.progress')
+                        ->viewData(fn (Application $record): array => ApplicationProgress::for($record)),
+                ]),
             Tabs::make('Detail Aplikasi')
                 ->tabs([
                     Tab::make('Data Siswa')
