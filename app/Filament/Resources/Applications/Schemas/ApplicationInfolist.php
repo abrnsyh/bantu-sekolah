@@ -47,6 +47,9 @@ class ApplicationInfolist
                     ->columns(['sm' => 2, 'lg' => 3])
                     ->columnSpanFull()
                     ->schema([
+                        TextEntry::make('id')
+                            ->label('ID Aplikasi')
+                            ->formatStateUsing(fn (int $state): string => '#'.$state),
                         TextEntry::make('academic_year')->label('Tahun Ajaran'),
                         TextEntry::make('status')->label('Status')->badge(),
                         TextEntry::make('total_income')

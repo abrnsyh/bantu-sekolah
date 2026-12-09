@@ -75,6 +75,9 @@ final class ApplicationDetailSchema
                     Tab::make('Data Keluarga')
                         ->columns(['sm' => 2])
                         ->schema([
+                            TextEntry::make('id')
+                                ->label('ID Aplikasi')
+                                ->formatStateUsing(fn (int $state): string => '#'.$state),
                             TextEntry::make('academic_year')->label('Tahun Ajaran'),
                             TextEntry::make('total_income')
                                 ->label('Penghasilan per Bulan')

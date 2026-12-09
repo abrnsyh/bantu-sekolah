@@ -63,6 +63,11 @@ class AssessorQueue extends Page implements HasTable
                 ->orderByDesc('applications.id'))
             ->defaultKeySort(false)
             ->columns([
+                TextColumn::make('id')
+                    ->label('ID')
+                    ->formatStateUsing(fn (int $state): string => '#'.$state)
+                    ->searchable()
+                    ->sortable(),
                 TextColumn::make('student.name')
                     ->label('Nama')
                     ->searchable()
