@@ -26,6 +26,12 @@ class StudentApplicationRequest extends FormRequest
     {
         $rules = ApplicationValidation::portalRules();
 
+        $parentStatus = $this->input('parent_status');
+
+        if (is_string($parentStatus) && ! ApplicationValidation::fatherJobIsRequired($parentStatus)) {
+            $rules['father_job'] = ApplicationValidation::applicationFieldRules()['father_job'];
+        }
+
         $rules['website'] = ['prohibited'];
 
         foreach (['sktm', 'kk', 'surat_penghasilan'] as $document) {

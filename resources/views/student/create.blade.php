@@ -100,7 +100,7 @@
         @enderror
 
         <label for="father_job">Pekerjaan Ayah</label>
-        <select name="father_job" id="father_job">
+        <select name="father_job" id="father_job" @disabled(in_array(old('parent_status'), ['yatim', 'yatim_piatu'], true))>
             <option value="">Pilih</option>
             @foreach ([
                 'tidak_bekerja' => 'Tidak Bekerja',
@@ -112,6 +112,9 @@
                 <option value="{{ $value }}" @selected(old('father_job') === $value)>{{ $label }}</option>
             @endforeach
         </select>
+        <p class="hint" id="father_job_hint" @if (! in_array(old('parent_status'), ['yatim', 'yatim_piatu'], true)) hidden @endif>
+            Pekerjaan ayah tidak diperlukan karena ayah sudah meninggal. Nilai otomatis: Tidak Bekerja.
+        </p>
         @error('father_job')
             <span class="error">{{ $message }}</span>
         @enderror
@@ -185,4 +188,32 @@
 
         <button type="submit">Kirim Pendaftaran</button>
     </form>
+
+    <script>
+        (() => {
+            const parentStatus = document.getElementById('parent_status');
+            const fatherJob = document.getElementById('father_job');
+            const hint = document.getElementById('father_job_hint');
+            const fatherlessStatuses = ['yatim', 'yatim_piatu'];
+            let autoSelected = false;
+
+            const syncFatherJob = () => {
+                const isFatherless = fatherlessStatuses.includes(parentStatus.value);
+
+                fatherJob.disabled = isFatherless;
+                hint.hidden = ! isFatherless;
+
+                if (isFatherless) {
+                    fatherJob.value = 'tidak_bekerja';
+                    autoSelected = true;
+                } else if (autoSelected) {
+                    fatherJob.value = '';
+                    autoSelected = false;
+                }
+            };
+
+            parentStatus.addEventListener('change', syncFatherJob);
+            syncFatherJob();
+        })();
+    </script>
 @endsection

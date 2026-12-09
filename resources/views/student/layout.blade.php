@@ -61,6 +61,18 @@
             font-size: 0.875rem;
         }
 
+        .hint {
+            margin: 0.25rem 0 0;
+            color: #616e7c;
+            font-size: 0.875rem;
+        }
+
+        select:disabled {
+            background: #e4e7eb;
+            color: #616e7c;
+            cursor: not-allowed;
+        }
+
         .honeypot {
             position: absolute;
             left: -9999px;
