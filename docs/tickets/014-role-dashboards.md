@@ -1,6 +1,6 @@
 # 014 — Role dashboards
 
-- Status: pending
+- Status: done
 - Depends on: 005, 010, 013
 - PRD: §9.8, §13, §14
 
@@ -31,13 +31,13 @@ Admin sees everything. No widget may leak data to a role that cannot open the ma
 ### Operator widgets
 
 - **Intake stats** — current-year applications, drafts awaiting completion, submissions today, portal share (`created_by = null`), scored applications missing an SKTM.
-- **Recent applications** — `TableWidget`, latest 8 by `submitted_at` then `id`: student name, class, status, source (`Portal siswa` when creator is null), score, submitted date.
+- **Recent applications** — `TableWidget`, latest 10 by `submitted_at` then `id`: student name, class, status, source (`Portal siswa` when creator is null), score, submitted date.
 
 ### Assessor widgets
 
 - **Queue stats** — `scored` queue size, flagged queue size (`whereJsonLength('flags', '>', 0)`), override count, age in days of the oldest queued application.
 - **Score category chart** — doughnut of `score_results.category` for current-year applications that have a score.
-- **Recent assessments** — `TableWidget`, latest 8 by `id` (the schema has no assessment timestamp): student, decision, override badge, notes excerpt. Note the id ordering as a limitation in the README.
+- **Recent assessments** — `TableWidget`, latest 10 by `id` (the schema has no assessment timestamp): student, decision, override badge, notes excerpt. Note the id ordering as a limitation in the README.
 
 ### Admin widgets
 
@@ -81,14 +81,14 @@ Every table earns a widget. Nothing is added to the schema.
 
 ## Acceptance criteria
 
-- [ ] Operator dashboard shows only operator widgets; assessor only assessor widgets; admin shows all three groups.
-- [ ] Every number matches a direct `sqlite`/Eloquent check on the seeded database.
-- [ ] Portal share counts `created_by = null` rows; the label reads `Portal siswa` in tables.
-- [ ] Flagged count uses stored flag arrays and excludes empty flags.
-- [ ] Rates handle zero denominators.
-- [ ] Dashboard loads without errors on an empty database.
-- [ ] `php artisan test` passes.
-- [ ] README describes the dashboards and their scope.
+- [x] Operator dashboard shows only operator widgets; assessor only assessor widgets; admin shows all three groups.
+- [x] Every number matches a direct `sqlite`/Eloquent check on the seeded database.
+- [x] Portal share counts `created_by = null` rows; the label reads `Portal siswa` in tables.
+- [x] Flagged count uses stored flag arrays and excludes empty flags.
+- [x] Rates handle zero denominators.
+- [x] Dashboard loads without errors on an empty database.
+- [x] `php artisan test` passes.
+- [x] README describes the dashboards and their scope.
 
 ## Tests
 

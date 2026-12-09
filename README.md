@@ -22,7 +22,8 @@ Kategori skor: `≥ 70` direkomendasikan, `50–69.9` dipertimbangkan, dan `< 50
 - Skor menggunakan aturan berbobot, bukan machine learning. Belum tersedia data hasil bantuan untuk melatih atau memvalidasi model; bobot ada di `config/scoring.php` dan perlu divalidasi dengan data nyata.
 - Role tetap (`operator`, `asesor`, `admin`) diatur melalui policy. Siswa tidak perlu akun karena pengajuan publik memang diminta.
 - Dokumen dan data demo bersifat sintetis. Tidak ada verifikasi dokumen eksternal. Deployment publik tidak diperlukan.
-- Dashboard, notifikasi, integrasi data pemerintah, dan pembalikan keputusan akhir tidak termasuk cakupan build ini.
+- Notifikasi, integrasi data pemerintah, dan pembalikan keputusan akhir tidak termasuk cakupan build ini.
+- Dashboard hanya membaca data yang sudah tersimpan. Ekspor, filter rentang tanggal, polling, dan cache tidak dibangun. Rekap asesmen terbaru diurutkan dengan `id` karena tabel `assessments` tidak memiliki kolom waktu.
 
 ## 4. Cara Menjalankan
 
@@ -44,6 +45,16 @@ Buka `http://127.0.0.1:8000/admin`; portal siswa tersedia di `http://127.0.0.1:8
 
 Seeder menyiapkan data demo. Contoh CSV tersedia di `database/samples/import_demo.csv` dan `database/samples/template_import.csv`.
 
+### Alur demo singkat
+
+1. Buka `/daftar`, isi formulir lengkap, unggah dokumen, lalu catat nomor pengajuan pada halaman konfirmasi.
+2. Masuk sebagai operator, buka menu Aplikasi, dan periksa baris dari portal siswa (`Sumber: Portal siswa`).
+3. Dari tabel Aplikasi, jalankan aksi Import dengan `database/samples/import_demo.csv` dan tinjau laporan berhasil/gagal.
+4. Masuk sebagai asesor, buka Antrean Asesor, lalu lanjutkan atau tolak pengajuan dengan catatan.
+5. Isi hasil survei rumah, lalu masuk sebagai admin untuk menetapkan keputusan akhir.
+6. Buka `/admin` untuk melihat dashboard sesuai role, termasuk antrean, corong keputusan, dan aktivitas terbaru.
+7. Buka Audit Log untuk menelusuri perubahan data.
+
 Akun demo (kata sandi semua akun: `password`):
 
 | Role | Email |
@@ -52,7 +63,17 @@ Akun demo (kata sandi semua akun: `password`):
 | Asesor | `asesor@sibantu.test` |
 | Admin | `admin@sibantu.test` |
 
-## 5. Keterbatasan dan Pengembangan
+## 5. Dashboard
+
+Dashboard bawaan Filament menampilkan widget yang berbeda per role, semuanya dibatasi pada tahun ajaran berjalan:
+
+- **Operator**: ringkasan penerimaan (total pengajuan, draf, masuk hari ini, porsi portal siswa, aplikasi berstatus skor tanpa SKTM) dan tabel pengajuan terbaru.
+- **Asesor**: ukuran antrean (menunggu penilaian, flag anomali, override, usia antrean tertua), diagram kategori skor, dan tabel asesmen terbaru.
+- **Admin**: seluruh widget operator dan asesor, ditambah corong status pengajuan, tingkat kelayakan, tingkat override, diagram hasil survei, dan aktivitas audit terbaru.
+
+Angka dihitung dari tabel yang sudah ada melalui `App\Services\DashboardMetrics`; tidak ada tabel baru. Baris tanpa pembuat ditampilkan sebagai `Portal siswa`. Jika penyebut sebuah rasio nol, nilai ditampilkan sebagai `—`. Asesmen terbaru diurutkan dengan `id` karena skema tidak menyimpan waktu asesmen.
+
+## 6. Keterbatasan dan Pengembangan
 
 Bobot skor belum diuji dengan hasil bantuan nyata. Dokumen hanya simulasi, dan aplikasi belum memiliki akun atau pelacakan pengajuan siswa, notifikasi, maupun integrasi data pemerintah. Keputusan akhir belum dapat dibuka atau diubah. Pengembangan berikutnya dapat mencakup validasi bobot, pelacakan dan notifikasi siswa, laporan, serta pembalikan keputusan.
 

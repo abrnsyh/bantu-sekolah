@@ -17,7 +17,7 @@ Implementation plan derived from [`../PRD.md`](../PRD.md). Work top to bottom. A
 | 011 | [Test suite](011-test-suite.md)                       | 005–010           | §11, §14                                  | done        |
 | 012 | [README and verification](012-readme-and-verification.md) | 001–011       | §13, §14                                  | done        |
 | 013 | [Student submission portal](013-student-portal.md)    | 005               | §3, §5, §8.1, §9.1, §11.6, §13, §14       | done        |
-| 014 | [Role dashboards](014-role-dashboards.md)             | 005, 010, 013     | §9.8, §13, §14                            | pending     |
+| 014 | [Role dashboards](014-role-dashboards.md)             | 005, 010, 013     | §9.8, §13, §14                            | done        |
 
 ## Conventions
 
