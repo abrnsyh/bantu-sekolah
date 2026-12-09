@@ -93,6 +93,7 @@
             font-size: 1.1rem;
         }
     </style>
+    @stack('styles')
 </head>
 <body>
 <main>

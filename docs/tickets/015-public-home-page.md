@@ -1,6 +1,6 @@
 # 015 — Public home page
 
-- Status: pending
+- Status: done
 - Depends on: 013
 - PRD: §2, §9.1, §13, §14 (post-PRD extension)
 
@@ -36,13 +36,13 @@ Replace the `/` redirect with a public landing page that explains the aid progra
 
 ## Acceptance criteria
 
-- [ ] `GET /` returns 200 and no longer redirects.
-- [ ] The page is entirely in Indonesian.
-- [ ] The primary CTA opens `/daftar`.
-- [ ] The staff CTA opens `/admin/login`.
-- [ ] Both routes are reachable without authentication.
-- [ ] `php artisan test` passes.
-- [ ] README mentions the home page and its CTAs.
+- [x] `GET /` returns 200 and no longer redirects.
+- [x] The page is entirely in Indonesian.
+- [x] The primary CTA opens `/daftar`.
+- [x] The staff CTA opens `/admin/login`.
+- [x] Both routes are reachable without authentication.
+- [x] `php artisan test` passes.
+- [x] README mentions the home page and its CTAs.
 
 ## Tests
 

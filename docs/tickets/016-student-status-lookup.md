@@ -1,6 +1,6 @@
 # 016 — Student application status lookup
 
-- Status: pending
+- Status: done
 - Depends on: 013, 015
 - PRD: §9.1, §14 (post-PRD extension)
 
@@ -41,14 +41,14 @@ A guest checks an application by its application ID from the public site. The re
 
 ## Acceptance criteria
 
-- [ ] The home page shows a working **Cek Status Pengajuan** CTA.
-- [ ] `/cek-status` loads for guests and shows the ID form.
-- [ ] A valid ID shows the application number, progress narrative, step states, and the decision stamp.
-- [ ] Unknown or invalid IDs show a field error and never a second row or exception.
-- [ ] The response contains no student PII, document path, score, or review notes.
-- [ ] The route is limited to 10 requests per minute per IP.
-- [ ] `php artisan test` passes.
-- [ ] README documents the lookup flow and its privacy limitation.
+- [x] The home page shows a working **Cek Status Pengajuan** CTA.
+- [x] `/cek-status` loads for guests and shows the ID form.
+- [x] A valid ID shows the application number, progress narrative, step states, and the decision stamp.
+- [x] Unknown or invalid IDs show a field error and never a second row or exception.
+- [x] The response contains no student PII, document path, score, or review notes.
+- [x] The route is limited to 10 requests per minute per IP.
+- [x] `php artisan test` passes.
+- [x] README documents the lookup flow and its privacy limitation.
 
 ## Tests
 

@@ -8,6 +8,7 @@ Proses manual berbasis spreadsheet dan survei kertas menyulitkan sekolah mengelo
 
 ## 2. Pendekatan Penyelesaian
 
+- Halaman publik `/` menjelaskan program dan menyediakan tombol ke formulir siswa `/daftar`, pengecekan status `/cek-status`, serta login staf `/admin/login`.
 - Siswa mengisi formulir publik `/daftar` dan dapat mengunggah dokumen. Operator juga dapat menambah pengajuan dan mengimpor data melalui CSV.
 - Sistem mencocokkan siswa berdasarkan NIK/NISN, memvalidasi setiap baris impor, lalu memberi skor berbasis aturan dan menandai anomali untuk ditinjau.
 - Asesor meninjau pengajuan dan mengisi hasil survei rumah. Admin mencatat keputusan kelayakan akhir.
@@ -24,6 +25,7 @@ Kategori skor: `≥ 70` direkomendasikan, `50–69.9` dipertimbangkan, dan `< 50
 - Dokumen dan data demo bersifat sintetis. Tidak ada verifikasi dokumen eksternal. Deployment publik tidak diperlukan.
 - Notifikasi, integrasi data pemerintah, dan pembalikan keputusan akhir tidak termasuk cakupan build ini.
 - Dashboard hanya membaca data yang sudah tersimpan. Ekspor, filter rentang tanggal, polling, dan cache tidak dibangun. Rekap asesmen terbaru diurutkan dengan `id` karena tabel `assessments` tidak memiliki kolom waktu.
+- Pengecekan status memakai nomor pengajuan berurutan. Karena nomor mudah ditebak, respons hanya menampilkan status dan keputusan tanpa data pribadi, dokumen, skor, atau catatan asesor. Route dibatasi 10 permintaan per menit per IP.
 
 ## 4. Cara Menjalankan
 
@@ -42,13 +44,15 @@ Seeder menyiapkan data demo. Contoh CSV tersedia di `database/samples/import_dem
 
 ### Alur demo singkat
 
-1. Buka `/daftar`, isi formulir lengkap, unggah dokumen, lalu catat nomor pengajuan pada halaman konfirmasi.
-2. Masuk sebagai operator, buka menu Aplikasi, dan periksa baris dari portal siswa (`Sumber: Portal siswa`).
-3. Dari tabel Aplikasi, jalankan aksi Import dengan `database/samples/import_demo.csv` dan tinjau laporan berhasil/gagal.
-4. Masuk sebagai asesor, buka Antrean Asesor, lalu lanjutkan atau tolak pengajuan dengan catatan.
-5. Isi hasil survei rumah, lalu masuk sebagai admin untuk menetapkan keputusan akhir.
-6. Buka `/admin` untuk melihat dashboard sesuai role, termasuk antrean, corong keputusan, dan aktivitas terbaru.
-7. Buka Audit Log untuk menelusuri perubahan data.
+1. Buka `/` untuk melihat halaman program, lalu pilih **Daftar Bantuan Pendidikan**.
+2. Isi formulir, unggah dokumen, lalu catat nomor pengajuan pada halaman konfirmasi.
+3. Buka `/cek-status`, masukkan nomor pengajuan, lalu tinjau progres dan keputusan yang tampil.
+4. Masuk sebagai operator, buka menu Aplikasi, dan periksa baris dari portal siswa (`Sumber: Portal siswa`).
+5. Dari tabel Aplikasi, jalankan aksi Import dengan `database/samples/import_demo.csv` dan tinjau laporan berhasil/gagal.
+6. Masuk sebagai asesor, buka Antrean Asesor, lalu lanjutkan atau tolak pengajuan dengan catatan.
+7. Isi hasil survei rumah, lalu masuk sebagai admin untuk menetapkan keputusan akhir.
+8. Buka `/admin` untuk melihat dashboard sesuai role, termasuk antrean, corong keputusan, dan aktivitas terbaru.
+9. Buka Audit Log untuk menelusuri perubahan data.
 
 Akun demo (kata sandi semua akun: `password`):
 
