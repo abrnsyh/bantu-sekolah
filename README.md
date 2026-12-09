@@ -27,19 +27,14 @@ Kategori skor: `≥ 70` direkomendasikan, `50–69.9` dipertimbangkan, dan `< 50
 
 ## 4. Cara Menjalankan
 
-Persyaratan: PHP 8.3+, Composer, dan SQLite. Node.js hanya diperlukan untuk build Vite.
-
-Windows PowerShell:
+Persyaratan: PHP 8.3+, Composer, Node.js, dan SQLite.
 
 ```powershell
-composer install
-Copy-Item .env.example .env
-php artisan key:generate
-php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
-php artisan migrate --seed
-php artisan storage:link
+composer setup
 php artisan serve
 ```
+
+`composer setup` membuat `.env`, menghasilkan application key, membuat file SQLite, menjalankan migrasi dan seeder demo, membuat storage link, lalu memasang dan membangun aset frontend. Untuk menjalankan ulang hanya migrasi dan seeder, gunakan `php artisan migrate --seed`.
 
 Buka `http://127.0.0.1:8000/admin`; portal siswa tersedia di `http://127.0.0.1:8000/daftar`. Dengan Laravel Herd, buka `http://bantu-sekolah.test/admin` tanpa menjalankan `php artisan serve`.
 
